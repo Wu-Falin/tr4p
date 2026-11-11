@@ -33,4 +33,3 @@ tr4p-home/
 *.db-shm
 secret.key
 config.local.json
-
