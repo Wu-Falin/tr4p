@@ -89,13 +89,9 @@ BANNED_PHRASES = {
     }),
 }
 
-# Findings that sit in already-pushed history and can only be removed by
-# rewriting it. They are listed on every run and do not fail the audit.
-# TEMPORARY: the history cleanup pass before the repository goes public must
-# leave this empty.
-PENDING_HISTORY_CLEANUP = frozenset({
-    ("5f44e3c172", ".gitignore"),   # ignore entries that named agent config
-})
+# Findings in history that are known and accepted. Kept empty: the history was
+# cleaned before release, so any finding now fails the audit.
+PENDING_HISTORY_CLEANUP: frozenset[tuple[str, str]] = frozenset()
 
 GENERIC_MACHINE_NAMES = frozenset({
     "root", "user", "admin", "runner", "ubuntu", "debian", "localhost", "docker",
